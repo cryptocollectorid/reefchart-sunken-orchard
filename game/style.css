@@ -1,0 +1,140 @@
+/* REEFCHART — deep-water UI: brass, parchment and teal. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #177e8c 0%, rgba(23,126,140,0) 60%),
+    linear-gradient(180deg, #0a4a5e 0%, #06303f 55%, #04222e 100%);
+  color: #eaf6f3;
+  overflow: hidden;
+  user-select: none;
+}
+#app { width: 1280px; height: 800px; margin: 0 auto; padding: 14px 16px 12px; display: flex; flex-direction: column; }
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex; align-items: center; gap: 22px;
+  background: linear-gradient(180deg, rgba(10,64,80,.92), rgba(6,42,55,.94));
+  border: 1px solid rgba(255,214,140,.35); border-radius: 16px;
+  padding: 10px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 252px; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  background:
+    radial-gradient(circle at 50% 38%, #fff7dd 0 6px, rgba(255,247,221,0) 7px),
+    conic-gradient(from 20deg, #f2c14e, #b97f26, #f7dc8f, #b97f26, #f2c14e);
+  border: 3px solid #7c5514; box-shadow: 0 0 0 2px rgba(255,214,140,.5), 0 4px 12px rgba(0,0,0,.5);
+  position: relative;
+}
+.brand-mark::after { content: "✦"; position: absolute; inset: 0; display: grid; place-items: center; color: #5d3f0a; font-size: 20px; }
+.brand h1 { font-size: 27px; letter-spacing: .14em; font-weight: 800; color: #ffe9b0; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.brand p { font-size: 12.5px; color: #a8d8d2; letter-spacing: .04em; margin-top: 1px; }
+.hud-stats { display: flex; gap: 10px; flex: 1; justify-content: center; }
+.stat {
+  background: rgba(3,30,40,.65); border: 1px solid rgba(140,220,210,.22); border-radius: 12px;
+  padding: 6px 14px 7px; text-align: center; min-width: 108px;
+}
+.stat-label { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #8fd0c8; }
+.stat strong { display: block; font-size: 23px; line-height: 1.15; color: #ffffff; font-variant-numeric: tabular-nums; }
+.stat small { display: block; font-size: 10.5px; color: #7fb5ad; }
+#stat-hearts { color: #ff8fa3; font-size: 12px; letter-spacing: 2px; }
+.hud-buttons { display: flex; gap: 8px; }
+.hud-buttons button {
+  width: 40px; height: 40px; border-radius: 11px; cursor: pointer;
+  background: linear-gradient(180deg, #12586e, #0a3d4f); color: #ffe9b0;
+  border: 1px solid rgba(255,214,140,.45); font-size: 16px; font-weight: 700;
+}
+.hud-buttons button:hover { background: linear-gradient(180deg, #1a6d86, #0e4c63); }
+
+/* ---------- Stage ---------- */
+#stage { position: relative; display: flex; gap: 14px; margin-top: 14px; flex: 1; }
+#reef-wrap {
+  position: relative; border-radius: 18px; overflow: hidden; flex: none;
+  border: 1px solid rgba(255,214,140,.4); box-shadow: 0 16px 40px rgba(0,0,0,.55);
+}
+#reef { display: block; cursor: crosshair; }
+#objective {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  background: rgba(4,34,45,.82); border: 1px solid rgba(255,214,140,.5); color: #eaf6f3;
+  padding: 7px 16px; border-radius: 999px; font-size: 14px; white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45);
+}
+#objective b { color: #ffe9b0; }
+#toast {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(180deg, #fff3cf, #ffe1a0); color: #5d3f0a; font-weight: 800;
+  padding: 9px 20px; border-radius: 999px; font-size: 16px; box-shadow: 0 8px 22px rgba(0,0,0,.5);
+  transition: opacity .3s;
+}
+.hidden { display: none !important; }
+
+/* ---------- Side panels ---------- */
+#side { width: 330px; display: flex; flex-direction: column; gap: 14px; }
+.panel {
+  background: linear-gradient(180deg, rgba(10,64,80,.92), rgba(6,42,55,.94));
+  border: 1px solid rgba(255,214,140,.35); border-radius: 16px; padding: 13px 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+.panel-head span:first-child { font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffe9b0; }
+#chart-pct { font-size: 13px; color: #8fd0c8; font-variant-numeric: tabular-nums; }
+#minimap { display: block; width: 300px; height: 252px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
+.legend { display: flex; gap: 13px; margin-top: 9px; font-size: 12px; color: #c4e6e0; flex-wrap: wrap; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.dot-you { background: #ffd94d; box-shadow: 0 0 6px #ffd94d; }
+.dot-pearl { background: #fff3f8; box-shadow: 0 0 6px #ffb7d5; }
+.dot-gate { background: #7dffb0; box-shadow: 0 0 6px #7dffb0; }
+.dot-jelly { background: #ff8fd0; box-shadow: 0 0 6px #ff8fd0; }
+.panel-note { font-size: 12.5px; color: #93c4bc; margin-top: 9px; line-height: 1.45; }
+.keys { list-style: none; font-size: 13.5px; line-height: 2.05; color: #d9f0ec; }
+kbd {
+  background: #0a3d4f; border: 1px solid rgba(140,220,210,.4); border-bottom-width: 3px;
+  border-radius: 6px; padding: 1px 7px; font-family: inherit; font-size: 12px; color: #ffe9b0; margin-right: 2px;
+}
+
+/* ---------- Overlay cards (title / pause / help / victory) ---------- */
+#overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 5;
+  background: radial-gradient(700px 420px at 50% 42%, rgba(6,50,66,.35), rgba(3,26,36,.78));
+  border-radius: 18px;
+}
+#overlay-card {
+  width: 640px; max-height: 640px; text-align: center; padding: 30px 44px 28px;
+  background: linear-gradient(180deg, rgba(9,58,74,.97), rgba(5,36,48,.98));
+  border: 1px solid rgba(255,214,140,.55); border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1);
+}
+#overlay-card .kicker { font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #8fd0c8; }
+#overlay-card h2 { font-size: 52px; letter-spacing: .1em; color: #ffe9b0; margin: 4px 0 2px; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
+#overlay-card h3 { font-size: 19px; font-weight: 600; color: #c4e6e0; letter-spacing: .06em; }
+#overlay-card p.story { font-size: 15px; line-height: 1.55; color: #d9f0ec; margin: 14px 6px 4px; }
+#overlay-card p.story b { color: #ffe9b0; }
+.chart-select { display: flex; gap: 10px; justify-content: center; margin: 18px 0 6px; }
+.chart-btn {
+  cursor: pointer; width: 128px; padding: 11px 6px 9px; border-radius: 14px; text-align: center;
+  background: rgba(3,30,40,.7); border: 1px solid rgba(140,220,210,.3); color: #d9f0ec; font-family: inherit;
+}
+.chart-btn b { display: block; font-size: 14.5px; color: #ffffff; }
+.chart-btn small { display: block; font-size: 11px; color: #8fd0c8; margin-top: 3px; line-height: 1.35; }
+.chart-btn.selected { border-color: #ffd94d; background: rgba(90,66,10,.45); box-shadow: 0 0 0 1px #ffd94d, 0 6px 16px rgba(0,0,0,.4); }
+.chart-btn:hover { border-color: rgba(255,217,77,.7); }
+.big-btn {
+  cursor: pointer; margin-top: 16px; padding: 14px 46px; border-radius: 999px; border: none;
+  background: linear-gradient(180deg, #ffd94d, #f0a92e); color: #4d3205;
+  font-family: inherit; font-size: 19px; font-weight: 900; letter-spacing: .06em;
+  box-shadow: 0 10px 26px rgba(240,169,46,.35), inset 0 1px 0 #fff7dd;
+}
+.big-btn:hover { filter: brightness(1.06); }
+.ghost-btn {
+  cursor: pointer; margin: 16px 0 0 10px; padding: 13px 26px; border-radius: 999px;
+  background: transparent; border: 1px solid rgba(140,220,210,.5); color: #c4e6e0;
+  font-family: inherit; font-size: 15px; font-weight: 700;
+}
+.stars { font-size: 44px; letter-spacing: 10px; color: #ffd94d; text-shadow: 0 0 18px rgba(255,217,77,.65); margin: 6px 0 2px; }
+.stars .dim { color: rgba(255,255,255,.18); text-shadow: none; }
+.score-table { margin: 14px auto 2px; width: 420px; font-size: 15.5px; }
+.score-table div { display: flex; justify-content: space-between; padding: 6px 4px; border-bottom: 1px dashed rgba(140,220,210,.25); color: #d9f0ec; }
+.score-table div.total { border-bottom: none; font-size: 19px; font-weight: 900; color: #ffe9b0; }
+.help-list { text-align: left; font-size: 15px; line-height: 1.9; color: #d9f0ec; margin: 12px 10px 0; }

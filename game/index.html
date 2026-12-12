@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REEFCHART — The Sunken Orchard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>REEFCHART</h1>
+        <p id="chart-name">Chart I · The Sunken Orchard</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span class="stat-label">⏱ Time</span><strong id="stat-time">0:00.0</strong><small id="stat-par">par 1:30</small></div>
+      <div class="stat"><span class="stat-label">👣 Steps</span><strong id="stat-steps">0</strong><small>cells swum</small></div>
+      <div class="stat"><span class="stat-label">🦪 Tide-pearls</span><strong id="stat-pearls">○ ○ ○</strong><small>unseal the gate</small></div>
+      <div class="stat"><span class="stat-label">🗺 Charted</span><strong id="stat-charted">0%</strong><small>of the reef</small></div>
+      <div class="stat"><span class="stat-label">★ Score</span><strong id="stat-score">0</strong><small id="stat-hearts">♥♥♥</small></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="btn-help" title="Help (H)">?</button>
+      <button id="btn-mute" title="Mute (M)">♪</button>
+      <button id="btn-pause" title="Pause (P)">❚❚</button>
+      <button id="btn-restart" title="Restart chart (R)">↺</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="reef-wrap">
+      <canvas id="reef" width="880" height="612"></canvas>
+      <div id="toast" class="hidden"></div>
+      <div id="objective">🦪 Gather <b>3 tide-pearls</b>, then swim out through the <b>Surface Gate</b> ↑</div>
+    </section>
+
+    <aside id="side">
+      <div class="panel" id="chart-panel">
+        <div class="panel-head"><span>✦ Tide-chart</span><span id="chart-pct">0% charted</span></div>
+        <canvas id="minimap" width="300" height="252"></canvas>
+        <div class="legend">
+          <span><i class="dot dot-you"></i>you</span>
+          <span><i class="dot dot-pearl"></i>pearl</span>
+          <span><i class="dot dot-gate"></i>surface gate</span>
+          <span><i class="dot dot-jelly"></i>jellyfish</span>
+        </div>
+        <p class="panel-note">The chart fills in as you swim. Dark water is still uncharted.</p>
+      </div>
+      <div class="panel" id="controls-panel">
+        <div class="panel-head"><span>How to swim</span></div>
+        <ul class="keys">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←↑↓→</kbd> swim</li>
+          <li><kbd>Click</kbd> a corridor — chart a course &amp; auto-swim</li>
+          <li><kbd>Shift</kbd> dart (fast, but steps count double)</li>
+          <li><kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute · <kbd>H</kbd> help</li>
+        </ul>
+        <p class="panel-note">🪼 Jellyfish sting (−1 ♥). Blue currents push you along — ride them or fight them.</p>
+      </div>
+    </aside>
+
+    <div id="overlay" class="hidden">
+      <div id="overlay-card"></div>
+    </div>
+  </main>
+</div>
+
+<script src="src/rng.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/maze.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
